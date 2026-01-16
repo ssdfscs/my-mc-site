@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft 1.9 Browser Edition</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #1e1e1e;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .game-container {
+            width: 80%;
+            height: 70%;
+            border: 5px solid #333;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            background: #000;
+            position: relative;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .header {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .controls-info {
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: #aaa;
+        }
+        .btn-fullscreen {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: #55a630;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .btn-fullscreen:hover { background: #2b9348; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Minecraft <span style="color: #55a630;">1.9</span> Online</h1>
+        <p>Играйте прямо в браузере</p>
+    </div>
+
+    <div class="game-container" id="game-window">
+        <iframe src="https://eaglercraft.com/mc/1.8.8/" allowfullscreen></iframe>
+    </div>
+
+    <button class="btn-fullscreen" onclick="openFullscreen()">На весь экран</button>
+
+    <div class="controls-info">
+        Управление: <b>WASD</b> - ходить | <b>LMB</b> - ломать | <b>RMB</b> - строить | <b>E</b> - инвентарь
+    </div>
+
+    <script>
+        function openFullscreen() {
+            let elem = document.getElementById("game-window");
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen();
+            }
+        }
+    </script>
+</body>
+</html>
